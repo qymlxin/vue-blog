@@ -1,0 +1,17 @@
+---
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <div class="flex flex-wrap gap-2">
+    {tags.map((tag) => (
+      <a href={`/tags/${tag}/`} class="tag-badge">
+        {tag}
+      </a>
+    ))}
+  </div>
+)}

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const grouped = new Map<number, typeof posts>();
+for (const post of posts) {
+  const year = post.data.pubDate.getFullYear();
+  if (!grouped.has(year)) grouped.set(year, []);
+  grouped.get(year)!.push(post);
+}
+---
+
+<BaseLayout title="归档 - Vue Blog">
+  <div class="container-blog py-12">
+    <h1 class="text-3xl font-bold mb-2">归档</h1>
+    <p class="text-gray-500 dark:text-gray-400 mb-12">共 {posts.length} 篇文章</p>
+
+    {[...grouped.entries()].map(([year, yearPosts]) => (
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">{year}</h2>
+        <ul class="space-y-4">
+          {yearPosts.map((post) => (
+            <li class="flex items-start gap-4 group">
+              <time
+                datetime={post.data.pubDate.toISOString()}
+                class="shrink-0 w-20 text-sm text-gray-500 dark:text-gray-400 pt-1"
+              >
+                {post.data.pubDate.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' })}
+              </time>
+              <div>
+                <a
+                  href={`/blog/${post.slug}/`}
+                  class="text-lg font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"
+                >
+                  {post.data.title}
+                </a>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{post.data.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

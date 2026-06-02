@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="关于 - Vue Blog">
+  <div class="container-blog py-12">
+    <h1 class="text-3xl font-bold mb-8">关于</h1>
+
+    <div class="prose-blog">
+      <p>
+        欢迎来到我的个人博客！这是一个使用 <strong>Astro</strong> 和 <strong>Vue 3</strong> 构建的静态博客网站。
+      </p>
+
+      <h2>技术栈</h2>
+      <ul>
+        <li><strong>Astro</strong> - 内容优先的静态站点生成器</li>
+        <li><strong>Vue 3</strong> - 用于交互组件（暗色模式切换、搜索框）</li>
+        <li><strong>Tailwind CSS</strong> - 实用优先的 CSS 框架</li>
+        <li><strong>MDX</strong> - 支持在 Markdown 中使用组件</li>
+      </ul>
+
+      <h2>功能特性</h2>
+      <ul>
+        <li>响应式设计，适配各种设备</li>
+        <li>暗色/亮色模式切换</li>
+        <li>文章全文搜索</li>
+        <li>标签分类与归档</li>
+        <li>RSS 订阅</li>
+        <li>文章目录导航</li>
+        <li>代码高亮</li>
+      </ul>
+
+      <h2>联系我</h2>
+      <p>
+        如果你想联系我，可以通过以下方式：
+      </p>
+      <ul>
+        <li>GitHub: <a href="https://github.com">github.com/your-username</a></li>
+        <li>Email: your-email@example.com</li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TagList from '../components/TagList.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { post, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, cover } = post.data;
+
+const formattedDate = pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="container-blog py-12">
+    {cover && (
+      <img
+        src={cover}
+        alt={title}
+        class="w-full h-64 object-cover rounded-xl mb-8"
+      />
+    )}
+    <header class="mb-8">
+      <h1 class="text-4xl font-bold tracking-tight mb-4">{title}</h1>
+      <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+        <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+        {updatedDate && (
+          <span>
+            更新于{' '}
+            <time datetime={updatedDate.toISOString()}>
+              {updatedDate.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+            </time>
+          </span>
+        )}
+        <span class="text-gray-300 dark:text-gray-600">|</span>
+        <span>{Math.ceil(post.body.split(/\s+/).length / 200)} 分钟阅读</span>
+      </div>
+      <div class="mt-4">
+        <TagList tags={tags} />
+      </div>
+    </header>
+
+    <div class="lg:grid lg:grid-cols-[1fr_220px] lg:gap-12">
+      <div class="prose-blog">
+        <slot />
+      </div>
+      {headings.length > 0 && (
+        <aside class="hidden lg:block">
+          <TableOfContents headings={headings} />
+        </aside>
+      )}
+    </div>
+  </article>
+</BaseLayout>

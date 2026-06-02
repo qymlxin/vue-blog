@@ -1,0 +1,39 @@
+---
+import DarkModeToggle from './DarkModeToggle.vue';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: '首页' },
+  { href: '/tags', label: '标签' },
+  { href: '/archive', label: '归档' },
+  { href: '/about', label: '关于' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
+  <nav class="container-blog flex items-center justify-between h-16">
+    <a href="/" class="text-xl font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+      Vue Blog
+    </a>
+
+    <div class="flex items-center gap-6">
+      <div class="hidden sm:flex items-center gap-6">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'text-sm font-medium transition-colors',
+              currentPath === link.href
+                ? 'text-blue-600 dark:text-blue-400'
+                : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+      <DarkModeToggle client:load />
+    </div>
+  </nav>
+</header>

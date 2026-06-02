@@ -1,0 +1,19 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-gray-200 dark:border-gray-700 mt-16">
+  <div class="container-blog py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      &copy; {year} Vue Blog. Built with Astro + Vue.
+    </p>
+    <div class="flex items-center gap-4">
+      <a href="/rss.xml" class="text-sm text-gray-500 dark:text-gray-400 hover:text-orange-500 transition-colors" title="RSS Feed">
+        RSS
+      </a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+        GitHub
+      </a>
+    </div>
+  </div>
+</footer>

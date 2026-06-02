@@ -1,0 +1,26 @@
+---
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { headings } = Astro.props;
+---
+
+<nav class="sticky top-24" aria-label="目录">
+  <h2 class="text-sm font-semibold text-gray-900 dark:text-white mb-3">目录</h2>
+  <ul class="space-y-2 text-sm border-l border-gray-200 dark:border-gray-700">
+    {headings.map((heading) => (
+      <li style={`padding-left: ${(heading.depth - 2) * 12}px`}>
+        <a
+          href={`#${heading.slug}`}
+          class:list={[
+            'block py-1 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors border-l-2 border-transparent hover:border-blue-500 -ml-px pl-3',
+            heading.depth === 2 && 'font-medium',
+          ]}
+        >
+          {heading.text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
